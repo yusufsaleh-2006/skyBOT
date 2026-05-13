@@ -42,7 +42,7 @@ app.use("/api", router);
 // Any URL that isn't an API route returns the React app's index.html.
 if (process.env.NODE_ENV === "production") {
   const ui = path.resolve(process.cwd(), "artifacts/skybot/dist/public");
-  app.get("*", (_req, res) => {
+ app.get("/{*splat}", (_req, res) => {
     res.sendFile(path.join(ui, "index.html"));
   });
 }
